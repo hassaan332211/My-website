@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About Us | Golden Time</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:'Poppins',sans-serif;
+    background:#000;
+    color:#fff;
+    overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+
+/* ===== BUBBLES ===== */
+.bubble{
+    position:fixed;
+    bottom:-80px;
+    background:rgba(255,215,0,.18);
+    border-radius:50%;
+    animation:rise linear infinite;
+    z-index:-1;
+}
+@keyframes rise{
+    to{transform:translateY(-130vh);opacity:0}
+}
+
+/* ===== NAV ===== */
+nav{
+    position:fixed;
+    top:0;width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 40px;
+    background:rgba(0,0,0,.6);
+    backdrop-filter:blur(10px);
+    z-index:99;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:80px}
+.brand h1{color:gold;font-size:20px}
+nav ul{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+nav ul li a:hover{color:gold}
+
+/* HAMBURGER */
+.hamburger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    cursor:pointer;
+}
+.hamburger span{
+    width:25px;
+    height:3px;
+    background:gold;
+}
+
+@media(max-width:768px){
+    nav ul{
+        position:absolute;
+        top:70px;
+        right:20px;
+        background:#111;
+        flex-direction:column;
+        padding:20px;
+        border-radius:12px;
+        display:none;
+    }
+    nav ul.show{display:flex}
+    .hamburger{display:flex}
+}
+
+/* CONTENT */
+section{
+    min-height:100vh;
+    padding:140px 10% 60px;
+    text-align:center;
+}
+h2{
+    color:gold;
+    font-size:clamp(28px,4vw,42px);
+    margin-bottom:20px;
+}
+p{
+    max-width:800px;
+    margin:auto;
+    color:#ccc;
+    line-height:1.8;
+}
+
+/* FOOTER */
+footer{
+    background:#111;
+    text-align:center;
+    padding:15px;
+    color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="brand">
+        <img src="logo.png">
+        <h1>GOLDEN TIME</h1>
+    </div>
+
+    <ul id="menu">
+        <li><a href="goldentime Home.html">Home</a></li>
+        <li><a href="about us.html">About</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="contact us.html">Contact Us</a></li>
+    </ul>
+
+    <div class="hamburger" onclick="menu.classList.toggle('show')">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<section>
+<h2>About Golden Watch</h2>
+<p>
+Golden Watch is a premium watch brand built on luxury, precision,
+and timeless design.  
+Our black & gold collections are crafted for people who value elegance
+and confidence in every second.
+<br><br>
+We don’t just sell watches — we deliver a statement.
+</p>
+</section>
+
+<footer>© 2026 Golden Watch. All Rights Reserved.</footer>
+
+<script>
+/* BUBBLES */
+setInterval(()=>{
+    const b=document.createElement("div");
+    b.className="bubble";
+    const s=Math.random()*40+10;
+    b.style.width=b.style.height=s+"px";
+    b.style.left=Math.random()*100+"%";
+    b.style.animationDuration=(Math.random()*8+6)+"s";
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),14000);
+},900);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Products | Golden Watch</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:'Poppins',sans-serif;
+    background:#000;
+    color:#fff;
+    overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+
+/* ===== BUBBLES ===== */
+.bubble{
+    position:fixed;
+    bottom:-80px;
+    background:rgba(255,215,0,.18);
+    border-radius:50%;
+    animation:rise linear infinite;
+    z-index:-1;
+}
+@keyframes rise{
+    to{transform:translateY(-130vh);opacity:0}
+}
+
+/* ===== NAV ===== */
+nav{
+    position:fixed;
+    top:0;width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 40px;
+    background:rgba(0,0,0,.6);
+    backdrop-filter:blur(10px);
+    z-index:99;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:60px}
+.brand h1{color:gold;letter-spacing:2px;font-size:20px}
+
+nav ul{
+    display:flex;
+    gap:25px;
+}
+nav ul li{list-style:none}
+nav ul li a:hover{color:gold}
+
+/* ===== HAMBURGER ===== */
+.hamburger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    cursor:pointer;
+}
+.hamburger span{
+    width:25px;
+    height:3px;
+    background:gold;
+}
+
+/* ===== HERO ===== */
+.header{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:120px 10% 80px;
+    background:
+        linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.9)),
+        url("luxury-gold-watch-dark-background_221128-35505.avif")
+        center/cover no-repeat;
+}
+.header h2{
+    font-size:clamp(32px,5vw,50px);
+    color:gold;
+}
+.header p{margin-top:15px;color:#ddd}
+
+/* ===== ARROW ===== */
+.scroll-arrow{
+    position:absolute;
+    bottom:30px;
+    font-size:32px;
+    color:gold;
+    animation:bounce 1.5s infinite;
+    cursor:pointer;
+}
+@keyframes bounce{
+    50%{transform:translateY(10px)}
+}
+
+/* ===== PRODUCTS ===== */
+section{padding:80px 10%}
+section h2{
+    text-align:center;
+    color:gold;
+    font-size:clamp(26px,4vw,36px);
+    margin-bottom:40px;
+}
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+/* ===== CARD ANIMATION ===== */
+.card{
+    background:#111;
+    padding:20px;
+    border-radius:16px;
+    text-align:center;
+    transition:.4s;
+    animation:fadeUp .8s ease both;
+}
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:none}
+}
+.card:hover{
+    transform:translateY(-12px) scale(1.02);
+    box-shadow:0 0 35px gold;
+}
+
+.card img{width:100%;border-radius:12px}
+.card h3{color:gold;margin:15px 0 5px}
+.card span{color:#aaa;font-size:14px}
+.card p{color:#ccc;margin:10px 0;font-size:14px}
+.card button{
+    padding:10px 25px;
+    border:1px solid gold;
+    border-radius:30px;
+    background:none;
+    color:gold;
+    cursor:pointer;
+}
+.card button:hover{background:gold;color:#000}
+
+/* ===== POPUPS ===== */
+.popup,.welcome{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:200;
+}
+.popup-box,.welcome-box{
+    background:#111;
+    padding:30px;
+    border-radius:20px;
+    width:90%;
+    max-width:350px;
+    text-align:center;
+}
+.popup-box h3,.welcome-box h2{color:gold}
+.popup-box input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    background:#000;
+    border:1px solid gold;
+    color:#fff;
+    border-radius:30px;
+}
+.popup-box button,.welcome-box button{
+    margin-top:15px;
+    padding:10px 25px;
+    background:gold;
+    border:none;
+    border-radius:30px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.close{
+    margin-top:10px;
+    display:block;
+    color:#aaa;
+    cursor:pointer;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+    nav ul{
+        position:absolute;
+        top:70px;
+        right:0;
+        width:100%;
+        flex-direction:column;
+        background:#000;
+        max-height:0;
+        overflow:hidden;
+        transition:.4s;
+        text-align:center;
+    }
+    nav ul.show{max-height:300px;padding:20px 0}
+    .hamburger{display:flex}
+
+    .products{
+        display:flex;
+        overflow-x:auto;
+    }
+    .products::-webkit-scrollbar{display:none}
+    .card{
+        min-width:85%;
+        margin-right:20px;
+    }
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#111;
+    text-align:center;
+    padding:15px;
+    color:#aaa;
+}
+
+
+/* ===== WHATSAPP FLOAT ===== */
+.whatsapp-float{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:55px;
+    height:55px;
+    background:#25D366;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 0 20px rgba(37,211,102,.6);
+    z-index:999;
+    animation:pulse 1.5s infinite;
+}
+.whatsapp-float img{
+    width:32px;
+}
+@keyframes pulse{
+    50%{transform:scale(1.1)}
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="brand">
+        <img src="logo.png">
+        <h1>GOLDEN TIME</h1>
+    </div>
+
+    <ul id="navMenu">
+        <li><a href="goldentime Home.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="contact us.html">Contact Us</a></li>
+        <li><a href="about us.html">About</a></li>
+    </ul>
+
+    <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<div class="header">
+    <div>
+        <h2>Luxury That Moves With You</h2>
+        <p>Premium black & gold watches</p>
+    </div>
+    <div class="scroll-arrow"
+        onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">↓</div>
+</div>
+
+<section id="products">
+<h2>Our Collection</h2>
+
+<div class="products" id="slider">
+
+<div class="card">
+<img src="img1.jpeg">
+<h3>Golden Elite</h3>
+<span>PKR 18,999</span>
+<p>Premium gold finish with classic dial.</p>
+<button onclick="openPopup('Golden Elite')">Order Now</button>
+</div>
+
+<div class="card">
+<img src="img2.jpeg">
+<h3>Royal Black</h3>
+<span>PKR 16,999</span>
+<p>Elegant black design with modern look.</p>
+<button onclick="openPopup('Royal Black')">Order Now</button>
+</div>
+
+<div class="card">
+<img src="img2.jpeg">
+<h3>Royal Black</h3>
+<span>PKR 16,999</span>
+<p>Elegant black design with modern look.</p>
+<button onclick="openPopup('Royal Black')">Order Now</button>
+</div>
+
+
+<div class="card">
+<img src="img2.jpeg">
+<h3>Royal Black</h3>
+<span>PKR 16,999</span>
+<p>Elegant black design with modern look.</p>
+<button onclick="openPopup('Royal Black')">Order Now</button>
+</div>
+
+
+<div class="card">
+<img src="img2.jpeg">
+<h3>Royal Black</h3>
+<span>PKR 16,999</span>
+<p>Elegant black design with modern look.</p>
+<button onclick="openPopup('Royal Black')">Order Now</button>
+</div>
+
+
+<div class="card">
+<img src="img2.jpeg">
+<h3>Royal Black</h3>
+<span>PKR 16,999</span>
+<p>Elegant black design with modern look.</p>
+<button onclick="openPopup('Royal Black')">Order Now</button>
+</div>
+
+
+<div class="card">
+<img src="img2.jpeg">
+<h3>Royal Black</h3>
+<span>PKR 16,999</span>
+<p>Elegant black design with modern look.</p>
+<button onclick="openPopup('Royal Black')">Order Now</button>
+</div>
+
+
+<div class="card">
+<img src="img2.jpeg">
+<h3>Royal Black</h3>
+<span>PKR 16,999</span>
+<p>Elegant black design with modern look.</p>
+<button onclick="openPopup('Royal Black')">Order Now</button>
+</div>
+
+
+<div class="card">
+<img src="img2.jpeg">
+<h3>Royal Black</h3>
+<span>PKR 16,999</span>
+<p>Elegant black design with modern look.</p>
+<button onclick="openPopup('Royal Black')">Order Now</button>
+</div>
+
+
+<div class="card">
+<img src="WhatsApp Image 2026-01-27 at 5.09.23 PM.jpeg">
+<h3>Royal Black</h3>
+<span>PKR 16,999</span>
+<p>Elegant black design with modern look.</p>
+<button onclick="openPopup('Royal Black')">Order Now</button>
+</div>
+
+
+<div class="card">
+<img src="img2.jpeg">
+<h3>Royal Black</h3>
+<span>PKR 16,999</span>
+<p>Elegant black design with modern look.</p>
+<button onclick="openPopup('Royal Black')">Order Now</button>
+</div>
+
+
+<div class="card">
+<img src="img2.jpeg">
+<h3>Royal Black</h3>
+<span>PKR 16,999</span>
+<p>Elegant black design with modern look.</p>
+<button onclick="openPopup('Royal Black')">Order Now</button>
+</div>
+
+
+<div class="card">
+<img src="WhatsApp Image 2026-01-26 at 10.40.25 PM.jpeg">
+<h3>Royal Black</h3>
+<span>PKR 16,999</span>
+<p>Elegant black design with modern look.</p>
+<button onclick="openPopup('Royal Black')">Order Now</button>
+</div>
+
+
+<div class="card">
+<img src="WhatsApp Image 2026-01-26 at 6.22.42 PM.jpeg">
+<h3>Royal Black</h3>
+<span>PKR 16,999</span>
+<p>Elegant black design with modern look.</p>
+<button onclick="openPopup('Royal Black')">Order Now</button>
+</div>
+
+
+<div class="card">
+<img src="WhatsApp Image 2026-01-27 at 2.42.44 PM.jpeg">
+<h3>Royal Black</h3>
+<span>PKR 16,999</span>
+<p>Elegant black design with modern look.</p>
+<button onclick="openPopup('Royal Black')">Order Now</button>
+</div>
+
+<div class="card">
+<img src="img3.jpeg">
+<h3>Luxury Prime</h3>
+<span>PKR 21,999</span>
+<p>Bold design with premium feel.</p>
+<button onclick="openPopup('Luxury Prime')">Order Now</button>
+</div>
+
+</div>
+</section>
+
+<footer>© 2026 Golden Watch. All Rights Reserved.</footer>
+
+<!-- ORDER POPUP -->
+<div class="popup" id="popup">
+<div class="popup-box">
+<h3 id="productName"></h3>
+<input id="name" placeholder="Your Name">
+<input id="phone" placeholder="Phone Number">
+<button onclick="sendWhatsApp()">Order via WhatsApp</button>
+<span class="close" onclick="closePopup()">Cancel</span>
+</div>
+</div>
+
+<!-- WELCOME -->
+<div class="welcome" id="welcome">
+<div class="welcome-box">
+<h2>Welcome ✨</h2>
+<p>Discover luxury watches made for you</p>
+<button onclick="closeWelcome()">Explore</button>
+</div>
+</div>
+
+<script>
+/* HAMBURGER */
+const menu=document.getElementById("navMenu");
+document.getElementById("hamburger").onclick=()=>{
+    menu.classList.toggle("show");
+};
+
+/* AUTO SLIDE */
+const slider=document.getElementById("slider");
+let pos=0;
+setInterval(()=>{
+    if(innerWidth<=768){
+        pos+=slider.clientWidth*0.9;
+        if(pos>=slider.scrollWidth)pos=0;
+        slider.scrollTo({left:pos,behavior:'smooth'});
+    }
+},3000);
+
+/* POPUP */
+let selected="";
+function openPopup(p){
+    selected=p;
+    productName.innerText=p;
+    popup.style.display="flex";
+}
+function closePopup(){popup.style.display="none"}
+function sendWhatsApp(){
+    const msg=`Order: ${selected}%0AName: ${name.value}%0APhone: ${phone.value}`;
+    window.open(`https://wa.me/923333893460?text=${msg}`,'_blank');
+}
+
+/* WELCOME */
+window.onload=()=>welcome.style.display="flex";
+function closeWelcome(){welcome.style.display="none"}
+
+/* BUBBLES */
+setInterval(()=>{
+    const b=document.createElement("div");
+    b.className="bubble";
+    const s=Math.random()*40+10;
+    b.style.width=b.style.height=s+"px";
+    b.style.left=Math.random()*100+"%";
+    b.style.animationDuration=(Math.random()*8+6)+"s";
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),14000);
+},800);
+</script>
+
+<!-- WHATSAPP FLOATING ICON -->
+<a href="https://wa.me/923333893460" target="_blank" class="whatsapp-float">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+</a>
+
+</body>
+</html>

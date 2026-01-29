@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Golden Watch</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:'Poppins',sans-serif;
+    background:#000;
+    color:#fff;
+    overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+
+/* ===== PARTICLES ===== */
+#particles{position:fixed;inset:0;z-index:-1}
+
+/* ===== NAVBAR ===== */
+nav{
+    position:fixed;
+    top:0;width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 40px;
+    background:rgba(0,0,0,.6);
+    backdrop-filter:blur(10px);
+    z-index:99;
+    transition:.3s;
+}
+nav.scrolled{box-shadow:0 5px 20px rgba(255,215,0,.4)}
+
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:100px;height:100px;object-fit:contain}
+.brand h1{color:gold;letter-spacing:2px;font-size:20px}
+
+nav ul{display:flex;gap:25px}
+nav ul li{list-style:none}
+nav ul li a:hover{color:gold}
+
+/* ===== HAMBURGER ===== */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{width:25px;height:3px;background:gold}
+
+/* ===== HERO ===== */
+.hero{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:120px 10%;
+    background:
+        linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),
+        url("luxury-gold-watch-dark-background_221128-35505.avif")
+        no-repeat center/cover;
+}
+.hero-text{max-width:500px}
+.hero-text h2{font-size:50px;color:gold}
+.hero-text p{margin:20px 0;color:#ddd}
+.hero-text a{
+    display:inline-block;
+    padding:12px 25px;
+    border:1px solid gold;
+    border-radius:30px;
+    color:gold;
+    transition:.3s;
+}
+.hero-text a:hover{background:gold;color:#000}
+
+/* ===== WATCH ===== */
+.watch{
+    width:clamp(220px,40vw,320px);
+    height:clamp(220px,40vw,320px);
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,gold,#b8860b,#000);
+    box-shadow:0 0 60px gold;
+    animation:float 4s ease-in-out infinite;
+}
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-20px)}
+}
+
+/* ===== SECTIONS ===== */
+section{padding:80px 10%}
+section h2{text-align:center;font-size:36px;color:gold;margin-bottom:40px}
+
+/* ===== PRODUCTS SLIDER ===== */
+.product-wrapper{position:relative;display:flex;align-items:center}
+.products{
+    display:flex;
+    gap:30px;
+    overflow:hidden;
+    scroll-behavior:smooth;
+}
+.card{
+    min-width:260px;
+    background:#111;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    transition:.5s;
+}
+.card:hover{
+    transform:rotateY(15deg) rotateX(5deg) scale(1.05);
+    box-shadow:0 0 30px gold;
+}
+.card img{width:100%;border-radius:10px}
+.card h3{margin:15px 0;color:gold}
+
+/* arrows */
+.arrow{
+    background:none;
+    border:1px solid gold;
+    color:gold;
+    font-size:30px;
+    padding:10px 15px;
+    border-radius:50%;
+    cursor:pointer;
+    transition:.3s;
+}
+.arrow:hover{background:gold;color:#000}
+
+/* ===== INDICATORS ===== */
+.dots{
+    display:none;
+    justify-content:center;
+    margin-top:20px;
+    gap:8px;
+}
+.dots span{
+    width:8px;height:8px;
+    background:#555;
+    border-radius:50%;
+}
+.dots span.active{background:gold}
+
+/* VIEW ALL */
+.view-all{text-align:center;margin-top:30px}
+.view-all a{
+    padding:10px 25px;
+    border:1px solid gold;
+    border-radius:25px;
+    color:gold;
+}
+.view-all a:hover{background:gold;color:#000}
+
+/* ===== CONTACT ===== */
+.contact{text-align:center}
+.contact a{
+    display:inline-block;
+    margin-top:15px;
+    padding:12px 30px;
+    background:gold;
+    color:#000;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+/* ===== FOOTER ===== */
+footer{background:#111;text-align:center;padding:15px;color:#aaa}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+    .hero{flex-direction:column;text-align:center}
+    .watch{margin-top:40px}
+    nav ul{
+        position:absolute;
+        top:70px;right:0;width:100%;
+        flex-direction:column;
+        background:#000;
+        max-height:0;overflow:hidden;
+        transition:.4s;
+    }
+    nav ul.show{max-height:300px;padding:20px 0}
+    .hamburger{display:flex}
+}
+@media(max-width:600px){
+    .arrow{display:none}
+    .dots{display:flex}
+    .hero-text h2{font-size:32px}
+}
+/* ===== WHATSAPP FLOAT ===== */
+.whatsapp-float{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:55px;
+    height:55px;
+    background:#25D366;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 0 20px rgba(37,211,102,.6);
+    z-index:999;
+    animation:pulse 1.5s infinite;
+}
+.whatsapp-float img{
+    width:32px;
+}
+@keyframes pulse{
+    50%{transform:scale(1.1)}
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav id="navbar">
+    <div class="brand">
+        <img src="logo.png">
+        <h1>GOLDEN TIME</h1>
+    </div>
+    <ul id="navMenu">
+        <li><a href="goldentime Home.html">Home</a></li>
+        <li><a href="about us.html">About</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="contact us.html">Contact Us</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div id="home" class="hero">
+    <div class="hero-text">
+        <h2>Luxury That Moves With You</h2>
+        <p>Premium black & gold watches crafted for elegance and power.</p>
+        <a href="#products">Explore Collection</a>
+    </div>
+    <div class="watch" id="watch"></div>
+</div>
+
+<section id="products">
+    <h2>Our Collection</h2>
+
+    <div class="product-wrapper">
+        <button class="arrow" onclick="slide(-1)">❮</button>
+
+        <div class="products" id="slider">
+            <div class="card"><img src="img1.jpeg"><h3>Golden Elite</h3></div>
+            <div class="card"><img src="img2.jpeg"><h3>Royal Black</h3></div>
+            <div class="card"><img src="img3.jpeg"><h3>Luxury Prime</h3></div>
+            <div class="card"><img src="WhatsApp Image 2026-01-26 at 6.22.42 PM.jpeg"><h3>Luxury Prime</h3></div>
+            <div class="card"><img src="WhatsApp Image 2026-01-27 at 2.42.44 PM.jpeg"><h3>Luxury Prime</h3></div>
+            <div class="card"><img src="WhatsApp Image 2026-01-26 at 6.22.42 PM.jpeg"><h3>Luxury Prime</h3></div>
+            <div class="card"><img src="WhatsApp Image 2026-01-27 at 5.09.23 PM.jpeg"><h3>Luxury Prime</h3></div>
+            <div class="card"><img src="img3.jpeg"><h3>Luxury Prime</h3></div>
+            <div class="card"><img src="WhatsApp Image 2026-01-26 at 10.40.25 PM.jpeg"><h3>Midnight Gold</h3></div>
+        </div>
+
+        <button class="arrow" onclick="slide(1)">❯</button>
+    </div>
+
+    <div class="dots" id="dots">
+        <span class="active"></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="view-all">
+        <a href="products.html">View All Products</a>
+    </div>
+</section>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p style="text-align:center;max-width:700px;margin:auto;color:#ccc">
+        Golden Watch is a premium luxury brand delivering timeless design.
+    </p>
+</section>
+
+<section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>Order directly on WhatsApp</p>
+    <a href="https://wa.me/923333893460">WhatsApp Now</a>
+</section>
+
+<footer>© 2026 Golden Watch. All Rights Reserved.</footer>
+
+<script>
+/* PARTICLES */
+const c=document.getElementById("particles"),x=c.getContext("2d");
+c.width=innerWidth;c.height=innerHeight;
+let p=[];for(let i=0;i<80;i++)p.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*3,d:Math.random()});
+(function a(){x.clearRect(0,0,c.width,c.height);x.fillStyle="gold";p.forEach(e=>{x.beginPath();x.arc(e.x,e.y,e.r,0,6.28);x.fill();e.y+=e.d;if(e.y>c.height)e.y=0});requestAnimationFrame(a)})();
+
+/* NAV */
+hamburger.onclick=()=>navMenu.classList.toggle("show");
+window.addEventListener("scroll",()=>navbar.classList.toggle("scrolled",scrollY>20));
+
+/* PRODUCT SLIDER */
+const slider=document.getElementById("slider");
+const dots=document.querySelectorAll(".dots span");
+let index=0;
+
+function slide(dir){
+  index=Math.max(0,Math.min(index+dir,slider.children.length-1));
+  slider.scrollLeft=index*(slider.children[0].offsetWidth+30);
+  dots.forEach(d=>d.classList.remove("active"));
+  dots[index]?.classList.add("active");
+}
+
+/* AUTO SLIDE */
+setInterval(()=>slide(1),4000);
+
+/* TOUCH SWIPE */
+let startX=0;
+slider.addEventListener("touchstart",e=>startX=e.touches[0].clientX);
+slider.addEventListener("touchend",e=>{
+  let endX=e.changedTouches[0].clientX;
+  if(startX-endX>50)slide(1);
+  if(endX-startX>50)slide(-1);
+});
+</script>
+
+
+<!-- WHATSAPP FLOATING ICON -->
+<a href="https://wa.me/923333893460" target="_blank" class="whatsapp-float">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+</a>
+
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact Us | Golden Watch</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:'Poppins',sans-serif;
+    background:#000;
+    color:#fff;
+    overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+
+/* BUBBLES */
+.bubble{
+    position:fixed;
+    bottom:-80px;
+    background:rgba(255,215,0,.18);
+    border-radius:50%;
+    animation:rise linear infinite;
+    z-index:-1;
+}
+@keyframes rise{
+    to{transform:translateY(-130vh);opacity:0}
+}
+
+/* NAV */
+nav{
+    position:fixed;
+    top:0;width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 40px;
+    background:rgba(0,0,0,.6);
+    backdrop-filter:blur(10px);
+    z-index:99;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:80px}
+.brand h1{color:gold;font-size:20px}
+nav ul{display:flex;gap:25px;list-style:none}
+nav ul li a:hover{color:gold}
+
+/* HAMBURGER */
+.hamburger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    cursor:pointer;
+}
+.hamburger span{
+    width:25px;
+    height:3px;
+    background:gold;
+}
+
+@media(max-width:768px){
+    nav ul{
+        position:absolute;
+        top:70px;
+        right:20px;
+        background:#111;
+        flex-direction:column;
+        padding:20px;
+        border-radius:12px;
+        display:none;
+    }
+    nav ul.show{display:flex}
+    .hamburger{display:flex}
+}
+
+/* FORM */
+section{
+    min-height:100vh;
+    padding:140px 10% 60px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.form-box{
+    background:#111;
+    padding:30px;
+    border-radius:20px;
+    width:100%;
+    max-width:400px;
+    text-align:center;
+}
+.form-box h2{color:gold;margin-bottom:20px}
+.form-box input,.form-box textarea{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    background:#000;
+    border:1px solid gold;
+    border-radius:30px;
+    color:#fff;
+}
+.form-box textarea{border-radius:16px;resize:none}
+.form-box button{
+    margin-top:15px;
+    padding:12px 30px;
+    background:gold;
+    border:none;
+    border-radius:30px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+    background:#111;
+    text-align:center;
+    padding:15px;
+    color:#aaa;
+}
+
+
+
+/* ===== WHATSAPP FLOAT ===== */
+.whatsapp-float{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:55px;
+    height:55px;
+    background:#25D366;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 0 20px rgba(37,211,102,.6);
+    z-index:999;
+    animation:pulse 1.5s infinite;
+}
+.whatsapp-float img{
+    width:32px;
+}
+@keyframes pulse{
+    50%{transform:scale(1.1)}
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="brand">
+        <img src="logo.png">
+        <h1>GOLDEN TIME</h1>
+    </div>
+
+    <ul id="menu">
+        <li><a href="goldentime Home.html">Home</a></li>
+        <li><a href="about us.html">About</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="contact us.html">Contact Us</a></li>
+    </ul>
+
+    <div class="hamburger" onclick="menu.classList.toggle('show')">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<section>
+<div class="form-box">
+<h2>Contact Us</h2>
+<input id="name" placeholder="Your Name">
+<input id="phone" placeholder="Phone Number">
+<textarea id="msg" rows="4" placeholder="Your Message"></textarea>
+<button onclick="sendWhatsApp()">Send via WhatsApp</button>
+</div>
+</section>
+
+<footer>© 2026 Golden Watch. All Rights Reserved.</footer>
+
+<script>
+function sendWhatsApp(){
+    const t=`Name: ${name.value}%0APhone: ${phone.value}%0AMessage: ${msg.value}`;
+    window.open(`https://wa.me/923333893460?text=${t}`,'_blank');
+}
+
+/* BUBBLES */
+setInterval(()=>{
+    const b=document.createElement("div");
+    b.className="bubble";
+    const s=Math.random()*40+10;
+    b.style.width=b.style.height=s+"px";
+    b.style.left=Math.random()*100+"%";
+    b.style.animationDuration=(Math.random()*8+6)+"s";
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),14000);
+},900);
+</script>
+
+
+<!-- WHATSAPP FLOATING ICON -->
+<a href="https://wa.me/923333893460" target="_blank" class="whatsapp-float">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+</a>
+
+
+</body>
+</html>
